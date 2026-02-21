@@ -3,7 +3,7 @@
   window.__WAWT_DRAW_V2__ = true;
 
   const state = {
-    drawEnabled: true,
+    drawEnabled: false,
     eraser: false,
     color: "#ff3b30",
     size: 4,
@@ -17,6 +17,7 @@
   let panel;
   let canvas;
   let ctx;
+  let lastUrl = "";
 
   boot();
 
@@ -31,6 +32,7 @@
     bindUiEvents();
     applyDrawMode();
     observeRemoval();
+    observeUrlChanges();
   }
 
   function mountUi() {
@@ -173,7 +175,7 @@
           <label class="switch">
             <span>Mode dessin</span>
             <span class="track">
-              <input id="drawEnabled" type="checkbox" checked />
+              <input id="drawEnabled" type="checkbox" />
               <span class="slider" aria-hidden="true"></span>
             </span>
           </label>
@@ -208,8 +210,8 @@
       "left: 0",
       "z-index: 2147483646",
       "touch-action: none",
-      "pointer-events: auto",
-      "cursor: crosshair"
+      "pointer-events: none",
+      "cursor: default"
     ].join(";");
 
     resizeCanvas();
@@ -266,6 +268,27 @@
     if (!canvas) return;
     canvas.style.pointerEvents = state.drawEnabled ? "auto" : "none";
     canvas.style.cursor = state.drawEnabled ? "crosshair" : "default";
+  }
+
+  function resetToMouseMode() {
+    state.drawEnabled = false;
+    state.eraser = false;
+    state.pointerDown = false;
+    applyDrawMode();
+
+    if (panel) {
+      panel.classList.remove("open");
+    }
+
+    const drawEnabledInput = root?.getElementById("drawEnabled");
+    if (drawEnabledInput) {
+      drawEnabledInput.checked = false;
+    }
+
+    const eraserBtn = root?.getElementById("eraser");
+    if (eraserBtn) {
+      eraserBtn.textContent = "Gomme : OFF";
+    }
   }
 
   function onPointerDown(event) {
@@ -364,5 +387,19 @@
     });
 
     observer.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  function observeUrlChanges() {
+    lastUrl = location.href;
+    setInterval(() => {
+      const currentUrl = location.href;
+      if (currentUrl !== lastUrl) {
+        lastUrl = currentUrl;
+        resetToMouseMode();
+      }
+    }, 500);
+
+    window.addEventListener("popstate", resetToMouseMode);
+    window.addEventListener("hashchange", resetToMouseMode);
   }
 })();

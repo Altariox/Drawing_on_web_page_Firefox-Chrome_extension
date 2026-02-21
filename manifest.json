@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "WhatsApp Web Toolkit",
   "description": "Outils pratiques pour WhatsApp Web : résumer une conversation en un seul message + personnalisation de l'interface.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "icons": {
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"
