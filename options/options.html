@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WhatsApp Web Toolkit — Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>WhatsApp Web Toolkit</h1>
+
+      <section>
+        <h2>Personnalisation globale</h2>
+        <label class="row">
+          <span>Thème</span>
+          <select id="themePreset">
+            <option value="dark">Sombre</option>
+            <option value="light">Clair</option>
+            <option value="forest">Forest</option>
+            <option value="purple">Purple</option>
+          </select>
+        </label>
+
+        <label class="row">
+          <span>Couleur accent</span>
+          <input id="accentColor" type="color" />
+        </label>
+
+        <label class="col">
+          <span>Image de fond (URL)</span>
+          <input id="wallpaperUrl" type="url" placeholder="https://.../image.jpg" />
+        </label>
+
+        <label class="row">
+          <span>Opacité image</span>
+          <input id="wallpaperOpacity" type="range" min="0" max="0.7" step="0.05" />
+        </label>
+      </section>
+
+      <section>
+        <h2>Affichage</h2>
+        <label><input id="compactMode" type="checkbox" /> Mode compact</label>
+        <label><input id="hideRightPanel" type="checkbox" /> Masquer panneau droit</label>
+        <label><input id="hideLeftPane" type="checkbox" /> Masquer liste des chats</label>
+      </section>
+
+      <div class="actions">
+        <button id="save">Enregistrer</button>
+        <span id="status" class="hint"></span>
+      </div>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
